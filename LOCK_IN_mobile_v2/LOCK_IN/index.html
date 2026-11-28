@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LOCK IN">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>LOCK IN — 90 Day Dashboard</title>
+<style>
+:root{--bg:#0d1016;--panel:#151a23;--panel2:#1b2230;--line:#283142;--text:#eef2f8;--muted:#9ba7b8;--green:#9be3b0;--green2:#1c6b45;--blue:#8fc7ff;--amber:#ffd18a;--red:#ff9e9e;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1c2b32 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:26px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--green);color:#102017;display:grid;place-items:center;font-weight:900;letter-spacing:-1px}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.date-pill{color:var(--muted);border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:16px}.hero-main,.hero-side,.panel,.stat{background:linear-gradient(145deg,#19212c,#131821);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.hero h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-1.6px;margin:10px 0}.hero p{color:var(--muted);max-width:620px;margin:0}.hero-side{display:flex;flex-direction:column;justify-content:space-between}.progress-top{display:flex;justify-content:space-between;align-items:center}.big-number{font-size:38px;font-weight:800;letter-spacing:-2px}.muted{color:var(--muted)}.bar{height:9px;background:#293344;border-radius:99px;overflow:hidden;margin:12px 0}.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#71cf91,#b5edc2);border-radius:99px;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{padding:16px 18px}.stat small{color:var(--muted);display:block}.stat strong{font-size:25px;display:block;margin-top:5px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 15px;margin:8px 0}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 14px;border-radius:999px;white-space:nowrap}.tab.active{background:var(--green);border-color:var(--green);color:#102017;font-weight:800}
+.view{display:none}.view.active{display:block}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel{margin-bottom:16px}.panel h3{margin:0 0 5px;font-size:17px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.habit{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}.habit:first-of-type{border-top:0}.habit input{accent-color:#8be0a7;width:18px;height:18px}.habit label{flex:1}.habit label small{display:block;color:var(--muted);font-size:12px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:11px}.btn.primary{background:var(--green);color:#102017;border-color:var(--green);font-weight:800}.btn.danger{color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{background:#0e131b;border:1px solid var(--line);border-radius:10px;padding:10px 11px;color:var(--text);width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:#8be0a7}textarea{min-height:90px;resize:vertical}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{display:flex;flex-direction:column;gap:9px}.item{border:1px solid var(--line);background:#111720;border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item strong{display:block}.item small{color:var(--muted)}.tag{display:inline-block;border:1px solid var(--line);color:var(--muted);font-size:11px;padding:3px 7px;border-radius:99px;margin-top:5px}
+.empty{border:1px dashed var(--line);padding:18px;border-radius:12px;color:var(--muted);text-align:center;font-size:13px}
+.reflection{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{background:#18251f;border:1px solid #315640;color:#c8f0d2;padding:12px;border-radius:12px;font-size:13px}
+footer{color:#758196;text-align:center;font-size:12px;margin-top:24px}
+button,.tab,input,select,textarea{touch-action:manipulation}
+button,.tab{min-height:42px}
+input,select,textarea{font-size:16px}
+@media(max-width:760px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .app{padding:14px 12px 28px}
+ header{margin-bottom:16px;align-items:center}
+ .brand{gap:9px}.logo{width:39px;height:39px;border-radius:12px}
+ .brand h1{font-size:17px}.brand p{font-size:9px;letter-spacing:.5px}
+ .date-pill{max-width:46%;text-align:center;padding:7px 9px;font-size:10px}
+ .hero{gap:10px;margin-bottom:10px}
+ .hero-main,.hero-side,.panel{padding:16px;border-radius:15px}
+ .hero h2{font-size:34px}.hero p{font-size:13px}
+ .hero-side{min-height:132px}.big-number{font-size:34px}
+ .stats{gap:8px;margin:10px 0}
+ .stat{padding:12px;border-radius:14px}.stat strong{font-size:22px}.stat small{font-size:11px}
+ .tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;margin:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:rgba(13,16,22,.96);border-top:1px solid var(--line);backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible}
+ .tab{padding:8px 3px;min-width:0;font-size:11px;border-radius:10px;white-space:normal;line-height:1.15}
+ .grid2{gap:0}.panel{margin-bottom:11px}
+ .formrow{grid-template-columns:1fr;gap:0}
+ .item{gap:8px;padding:10px}.item>div:last-child{max-width:48%}
+ .item select{min-width:0;font-size:13px;padding:8px 5px}
+ .btn{min-height:42px}.btn.small{min-height:34px}
+ .reflection{grid-template-columns:1fr}footer{padding-bottom:10px}
+}
+@media(min-width:761px) and (max-width:980px){.grid2{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.app{padding:18px 14px 40px}.hero,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start}.date-pill{font-size:11px}.hero-main,.hero-side,.panel{padding:18px}.reflection{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">LI</div><div><h1>LOCK IN</h1><p>YOUR 90-DAY PERSONAL OPERATING SYSTEM</p></div></div>
+  <div class="date-pill" id="todayLabel"></div>
+</header>
+<section class="hero">
+  <div class="hero-main"><div class="eyebrow">Day by day. No perfection required.</div><h2>Build a life<br>you're proud of.</h2><p>Track the actions that move you forward: employment, learning, health and the creative life you're building.</p></div>
+  <div class="hero-side"><div class="progress-top"><span class="muted">90-day journey</span><span class="eyebrow" id="phaseLabel">PHASE 1</span></div><div><div class="big-number"><span id="dayNumber">1</span><span class="muted" style="font-size:17px"> / 90 days</span></div><div class="bar"><span id="journeyBar"></span></div><div class="row"><small class="muted" id="dateRange">Your journey starts today</small><strong id="journeyPct">1%</strong></div></div></div>
+</section>
+<section class="stats">
+  <div class="stat"><small>Today's habits</small><strong id="habitStat">0/5</strong></div>
+  <div class="stat"><small>Applications logged</small><strong id="appStat">0</strong></div>
+  <div class="stat"><small>Learning sessions</small><strong id="learnStat">0</strong></div>
+  <div class="stat"><small>Content published</small><strong id="contentStat">0</strong></div>
+</section>
+<nav class="tabs">
+  <button class="tab active" data-view="today">Today</button><button class="tab" data-view="career">Career</button><button class="tab" data-view="learning">Learning</button><button class="tab" data-view="content">Content</button><button class="tab" data-view="review">Weekly review</button>
+</nav>
+
+<section class="view active" id="today">
+ <div class="grid2">
+  <div class="panel"><div class="row"><h3>Daily non-negotiables</h3><span class="tag" id="habitDate"></span></div><p class="sub">Small promises, kept consistently. Tick these off as you go.</p><div id="habitList"></div><div class="notice" style="margin-top:14px">A missed habit is information, not a reason to abandon the day. Restart with the next action.</div></div>
+  <div>
+   <div class="panel"><h3>Today's priorities</h3><p class="sub">Choose up to three actions that matter most today.</p><div class="field"><input id="priorityInput" placeholder="e.g. Submit two suitable applications"></div><button class="btn primary" id="addPriority">Add priority</button><div class="list" id="priorityList" style="margin-top:14px"></div></div>
+   <div class="panel"><h3>Quick note</h3><p class="sub">Capture a thought, win or reminder.</p><textarea id="quickNote" placeholder="What's on your mind today?"></textarea><button class="btn" id="saveNote" style="margin-top:8px">Save note</button><small class="muted" id="noteStatus" style="margin-left:10px"></small></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="career">
+ <div class="grid2">
+  <div class="panel"><h3>Application tracker</h3><p class="sub">Track permanent roles, internships, graduate programmes and contract opportunities separately from your learning.</p>
+   <div class="field"><label>Role / position</label><input id="role" placeholder="e.g. Junior IT Support Analyst"></div>
+   <div class="formrow"><div class="field"><label>Company / platform</label><input id="company" placeholder="Company name"></div><div class="field"><label>Opportunity type</label><select id="jobType"><option>IT / Graduate role</option><option>Cybersecurity</option><option>Software development</option><option>AI evaluation</option><option>Data annotation</option><option>Other</option></select></div></div>
+   <div class="formrow"><div class="field"><label>Date applied</label><input id="appliedDate" type="date"></div><div class="field"><label>Status</label><select id="jobStatus"><option>Interested</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>No response</option></select></div></div>
+   <button class="btn primary" id="addApplication">Add opportunity</button>
+  </div>
+  <div class="panel"><h3>Career pipeline</h3><p class="sub">A record of effort and follow-through, not just outcomes.</p><div class="list" id="applicationList"></div></div>
+ </div>
+</section>
+
+<section class="view" id="learning">
+ <div class="grid2">
+  <div class="panel"><h3>Learning log</h3><p class="sub">Record focused sessions in cybersecurity, IT or another relevant skill.</p>
+   <div class="field"><label>What did you work on?</label><input id="learnTopic" placeholder="e.g. Networking fundamentals"></div>
+   <div class="formrow"><div class="field"><label>Area</label><select id="learnArea"><option>Cybersecurity</option><option>Networking</option><option>Programming</option><option>AI evaluation practice</option><option>Career preparation</option><option>Other</option></select></div><div class="field"><label>Minutes</label><input id="learnMinutes" type="number" min="1" value="45"></div></div>
+   <button class="btn primary" id="addLearning">Log session</button>
+  </div>
+  <div class="panel"><h3>Recent sessions</h3><p class="sub">Consistency matters more than marathon study sessions.</p><div class="list" id="learningList"></div></div>
+ </div>
+</section>
+
+<section class="view" id="content">
+ <div class="grid2">
+  <div class="panel"><h3>Content idea planner</h3><p class="sub">Collect ideas without pressuring yourself to post constantly.</p>
+   <div class="field"><label>Video idea / working title</label><input id="idea" placeholder="e.g. A week in my life, lately"></div>
+   <div class="formrow"><div class="field"><label>Content pillar</label><select id="pillar"><option>Lifestyle</option><option>Creative / photography</option><option>Personality</option><option>Fitness</option><option>Other</option></select></div><div class="field"><label>Status</label><select id="contentStatus"><option>Idea</option><option>Planning</option><option>Filming</option><option>Editing</option><option>Published</option></select></div></div>
+   <button class="btn primary" id="addContent">Save content idea</button>
+  </div>
+  <div class="panel"><h3>Content board</h3><p class="sub">Move ideas through the process as you create.</p><div class="list" id="contentList"></div></div>
+ </div>
+</section>
+
+<section class="view" id="review">
+ <div class="panel"><h3>Weekly reflection</h3><p class="sub">Be honest, specific and kind to yourself. This is how you adjust the system.</p>
+  <div class="reflection">
+   <div class="field"><label>What went well this week?</label><textarea id="wentWell" placeholder="Wins, progress, moments you followed through..."></textarea></div>
+   <div class="field"><label>What got in the way?</label><textarea id="hard" placeholder="Be factual, not harsh..."></textarea></div>
+   <div class="field"><label>What did I learn about myself?</label><textarea id="learned" placeholder="Patterns, energy, distractions..."></textarea></div>
+   <div class="field"><label>What are my three priorities next week?</label><textarea id="nextWeek" placeholder="Keep them realistic and actionable..."></textarea></div>
+  </div>
+  <button class="btn primary" id="saveReview">Save weekly review</button><span class="muted" id="reviewStatus" style="margin-left:10px;font-size:12px"></span>
+ </div>
+ <div class="panel"><h3>Previous reviews</h3><div class="list" id="reviewList"></div></div>
+</section>
+<footer>Your progress is saved in this browser on this device. Export your data regularly before clearing browser data.</footer>
+</div>
+<script>
+const KEY='lockIn90_v1';
+const defaultHabits=[
+ ['Wake up at my planned time','Keep a consistent wake-up time.'],
+ ['Complete a career-related task','Apply, research, improve your CV or prepare.'],
+ ['Learn for at least 45 minutes','Cybersecurity, IT or AI evaluation practice.'],
+ ['Move my body','Gym, walking or another form of exercise.'],
+ ['Complete an evening review','Reflect and prepare tomorrow.']
+];
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fresh=()=>({startDate:today(),habits:{},priorities:{},notes:{},applications:[],learning:[],content:[],reviews:[]});
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){data=fresh()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dayKey(){return today()}
+function dayCount(){let a=new Date(data.startDate+'T00:00:00'),b=new Date(today()+'T00:00:00');return Math.max(1,Math.min(90,Math.floor((b-a)/86400000)+1))}
+function habitsToday(){return data.habits[dayKey()]||[]}
+function setHabit(i,checked){let arr=habitsToday();data.habits[dayKey()]=checked?[...new Set([...arr,i])]:arr.filter(x=>x!==i);save()}
+function renderHabits(){document.getElementById('habitList').innerHTML=defaultHabits.map((h,i)=>`<div class="habit"><input type="checkbox" id="h${i}" ${habitsToday().includes(i)?'checked':''}><label for="h${i}">${h[0]}<small>${h[1]}</small></label></div>`).join('');defaultHabits.forEach((_,i)=>document.getElementById('h'+i).addEventListener('change',e=>setHabit(i,e.target.checked)));document.getElementById('habitDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
+function renderPriorities(){let arr=data.priorities[dayKey()]||[];document.getElementById('priorityList').innerHTML=arr.length?arr.map((p,i)=>`<div class="item"><div><strong>${esc(p.text)}</strong><small>${p.done?'Completed':'In progress'}</small></div><div><button class="btn small" data-pri="${i}">${p.done?'Undo':'Done'}</button> <button class="btn small danger" data-delpri="${i}">×</button></div></div>`).join(''):'<div class="empty">No priorities added yet.</div>';document.querySelectorAll('[data-pri]').forEach(b=>b.onclick=()=>{arr[+b.dataset.pri].done=!arr[+b.dataset.pri].done;data.priorities[dayKey()]=arr;save()});document.querySelectorAll('[data-delpri]').forEach(b=>b.onclick=()=>{arr.splice(+b.dataset.delpri,1);data.priorities[dayKey()]=arr;save()})}
+function renderApps(){let el=document.getElementById('applicationList');el.innerHTML=data.applications.length?data.applications.slice().reverse().map((a,ri)=>{let i=data.applications.length-1-ri;return `<div class="item"><div><strong>${esc(a.role)}</strong><small>${esc(a.company)} · ${esc(a.date)}</small><div class="tag">${esc(a.type)} · ${esc(a.status)}</div></div><button class="btn small danger" data-delapp="${i}">Remove</button></div>`}).join(''):'<div class="empty">No opportunities logged yet. Add the first one.</div>';document.querySelectorAll('[data-delapp]').forEach(b=>b.onclick=()=>{data.applications.splice(+b.dataset.delapp,1);save()})}
+function renderLearning(){let el=document.getElementById('learningList');el.innerHTML=data.learning.length?data.learning.slice().reverse().map((a,ri)=>{let i=data.learning.length-1-ri;return `<div class="item"><div><strong>${esc(a.topic)}</strong><small>${esc(a.area)} · ${a.minutes} min · ${esc(a.date)}</small></div><button class="btn small danger" data-dellearn="${i}">Remove</button></div>`}).join(''):'<div class="empty">No sessions logged yet.</div>';document.querySelectorAll('[data-dellearn]').forEach(b=>b.onclick=()=>{data.learning.splice(+b.dataset.dellearn,1);save()})}
+function renderContent(){let el=document.getElementById('contentList');el.innerHTML=data.content.length?data.content.slice().reverse().map((a,ri)=>{let i=data.content.length-1-ri;return `<div class="item"><div><strong>${esc(a.idea)}</strong><small>${esc(a.pillar)}</small><div class="tag">${esc(a.status)}</div></div><div><select data-contentstatus="${i}" aria-label="Update content status">${['Idea','Planning','Filming','Editing','Published'].map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn small danger" data-delcontent="${i}" style="margin-top:6px">Remove</button></div></div>`}).join(''):'<div class="empty">Your content ideas will appear here.</div>';document.querySelectorAll('[data-delcontent]').forEach(b=>b.onclick=()=>{data.content.splice(+b.dataset.delcontent,1);save()});document.querySelectorAll('[data-contentstatus]').forEach(b=>b.onchange=()=>{data.content[+b.dataset.contentstatus].status=b.value;save()})}
+function renderReviews(){let el=document.getElementById('reviewList');el.innerHTML=data.reviews.length?data.reviews.slice().reverse().map(r=>`<div class="item"><div><strong>Week of ${esc(r.date)}</strong><small>Wins: ${esc(r.well||'—')}<br>Next: ${esc(r.next||'—')}</small></div></div>`).join(''):'<div class="empty">Your saved reflections will appear here.</div>'}
+function render(){document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',year:'numeric'});let d=dayCount();document.getElementById('dayNumber').textContent=d;document.getElementById('phaseLabel').textContent=d<=30?'PHASE 1':d<=60?'PHASE 2':'PHASE 3';document.getElementById('journeyBar').style.width=(d/90*100)+'%';document.getElementById('journeyPct').textContent=Math.round(d/90*100)+'%';document.getElementById('dateRange').textContent='Started '+new Date(data.startDate+'T00:00:00').toLocaleDateString();document.getElementById('habitStat').textContent=habitsToday().length+'/5';document.getElementById('appStat').textContent=data.applications.length;document.getElementById('learnStat').textContent=data.learning.length;document.getElementById('contentStat').textContent=data.content.filter(x=>x.status==='Published').length;renderHabits();renderPriorities();renderApps();renderLearning();renderContent();renderReviews();document.getElementById('quickNote').value=data.notes[dayKey()]||''}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view))}));
+document.getElementById('addPriority').onclick=()=>{let v=document.getElementById('priorityInput').value.trim();if(!v)return;let a=data.priorities[dayKey()]||[];if(a.length>=3){alert('Keep it to three priorities so the day stays focused.');return}a.push({text:v,done:false});data.priorities[dayKey()]=a;document.getElementById('priorityInput').value='';save()};
+document.getElementById('saveNote').onclick=()=>{data.notes[dayKey()]=document.getElementById('quickNote').value;save();document.getElementById('noteStatus').textContent='Saved'};
+document.getElementById('addApplication').onclick=()=>{let role=document.getElementById('role').value.trim(),company=document.getElementById('company').value.trim();if(!role||!company){alert('Add both a role and a company/platform.');return}data.applications.push({role,company,type:document.getElementById('jobType').value,date:document.getElementById('appliedDate').value||today(),status:document.getElementById('jobStatus').value});['role','company'].forEach(id=>document.getElementById(id).value='');save()};
+document.getElementById('addLearning').onclick=()=>{let topic=document.getElementById('learnTopic').value.trim(),minutes=Math.max(1,Number(document.getElementById('learnMinutes').value)||45);if(!topic){alert('Add a topic first.');return}data.learning.push({topic,area:document.getElementById('learnArea').value,minutes,date:today()});document.getElementById('learnTopic').value='';save()};
+document.getElementById('addContent').onclick=()=>{let idea=document.getElementById('idea').value.trim();if(!idea){alert('Add a video idea first.');return}data.content.push({idea,pillar:document.getElementById('pillar').value,status:document.getElementById('contentStatus').value});document.getElementById('idea').value='';save()};
+document.getElementById('saveReview').onclick=()=>{data.reviews.push({date:today(),well:document.getElementById('wentWell').value,hard:document.getElementById('hard').value,learned:document.getElementById('learned').value,next:document.getElementById('nextWeek').value});['wentWell','hard','learned','nextWeek'].forEach(id=>document.getElementById(id).value='');save();document.getElementById('reviewStatus').textContent='Review saved'};
+document.getElementById('appliedDate').value=today();
+render();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline support unavailable:', err)));
+}
+</script>
+</body>
+</html>
